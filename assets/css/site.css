@@ -169,10 +169,10 @@ figcaption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); max
 
 /* Skärmbilderna ligger på en ram i ljus accentton */
 figure:not(.pair figure) { background: var(--mat); border-radius: 10px; padding: clamp(0.75rem, 2.5vw, 2rem); }
-figure:not(.pair figure) img { border: 0; border-radius: 4px; box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+figure:not(.pair figure) img { border: 0; border-radius: 4px; box-shadow: 0 0 0 1px rgb(0 0 0 / .07), 0 1px 3px rgb(0 0 0 / .08); }
 figure:not(.pair figure) figcaption { margin-bottom: 0; }
 .pair { background: var(--mat); border-radius: 10px; padding: clamp(0.75rem, 2.5vw, 2rem); }
-.pair img { border: 0; border-radius: 4px; box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.pair img { border: 0; border-radius: 4px; box-shadow: 0 0 0 1px rgb(0 0 0 / .07), 0 1px 3px rgb(0 0 0 / .08); }
 
 /* Projektkort: tonad yta vid hovring, accentlinje på kort som är länkar */
 
@@ -254,3 +254,11 @@ figure:not(.pair figure) figcaption { margin-bottom: 0; }
 .notfound-links { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0 2rem; }
 .notfound-links .all-link { margin: 0; }
 .notfound-links + * { margin-top: 0; }
+
+/* Sidhuvud: linje ut i fönstrets kanter. Följer med vid scroll från surfplattebredd, men inte i mobil där det tar för stor plats */
+.site-header { background: var(--bg); border-bottom: 1px solid var(--rule); }
+.site-header .wrap { padding-block: 1rem; }
+@media (min-width: 40rem) {
+  .site-header { position: sticky; top: 0; z-index: 10; }
+  html { scroll-padding-top: 5rem; }
+}
