@@ -1,0 +1,256 @@
+/* Portfolio, Niknam Moslehi. En stilmall för hela sidan.
+   Färger och typsnitt styrs av variablerna i :root. Mörkt läge följer systemets inställning. */
+
+@font-face { font-family: "Familjen Grotesk"; src: url(../fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(../fonts/instrument-sans-latin-standard-normal.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(../fonts/instrument-sans-latin-standard-italic.woff2) format("woff2"); font-weight: 400 700; font-stretch: 75% 100%; font-style: italic; font-display: swap; }
+
+:root {
+  --font-head: "Familjen Grotesk", system-ui, sans-serif;
+  --font-body: "Instrument Sans", system-ui, sans-serif;
+
+  --bg: #FFFFFF;
+  --text: #121212;
+  --muted: #5A5A5A;
+  --rule: #DCDCDC;
+  --accent: #2F5546;          /* grönturkos från CV:t */
+  --accent-soft: #E6EFEB;     /* ljus ton av accenten för markering */
+  --footer-bg: #121212;
+  --footer-text: #EFEFEF;
+  --footer-muted: #A5A5A5;
+  --footer-rule: #333333;
+  --footer-accent: #8CCFB8;
+
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --space: clamp(3.5rem, 8vw, 6.5rem);
+
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101010;
+    --text: #EFEFEF;
+    --muted: #A5A5A5;
+    --rule: #323232;
+    --accent: #8CCFB8;
+    --accent-soft: #1C2B26;
+    --footer-bg: #0A0A0A;
+    --footer-rule: #2A2A2A;
+  }
+}
+
+/* Grund */
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light dark; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  font-stretch: 96%;
+  line-height: 1.6;
+}
+::selection { background: var(--accent-soft); color: var(--text); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+p, ul, ol, table { margin: 0 0 1rem; }
+strong { font-weight: 650; }
+
+h1, h2, h3 {
+  font-family: var(--font-head);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin: 0 0 1rem;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.5rem, 1.2rem + 4.6vw, 4.75rem); line-height: 1.02; letter-spacing: -0.03em; }
+h2 { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+h3 { font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); margin-top: 2.5rem; }
+
+/* Listor */
+.content ul { padding-left: 1.25rem; }
+.content ul li + li { margin-top: 0.375rem; }
+.content ul li::marker { color: var(--muted); }
+
+.skip { position: absolute; left: -999px; top: 0; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--bg); padding: 0.5rem 0.75rem; z-index: 10; }
+
+.wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.label { font-size: 0.875rem; color: var(--muted); margin: 0 0 0.75rem; font-weight: 500; }
+.muted { color: var(--muted); }
+.lead { font-size: clamp(1.1875rem, 1.05rem + 0.55vw, 1.4375rem); line-height: 1.45; }
+.caption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); max-width: 40rem; }
+
+/* Sidhuvud */
+.site-header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.75rem 2rem; padding-block: 1.5rem; }
+.site-name { font-family: var(--font-body); font-weight: 650; font-size: 1.0625rem; font-stretch: 100%; text-decoration: none; letter-spacing: -0.005em; }
+.site-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.5rem; font-size: 0.9375rem; }
+.site-nav a { text-decoration: none; }
+.site-nav a:hover { text-decoration: underline; }
+.site-nav .lang { color: var(--muted); }
+
+/* Två spalter: rubrik till vänster, innehåll till höger. En spalt i smala fönster. */
+.split { display: grid; gap: 1rem 3rem; }
+@media (min-width: 56rem) {
+  .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .split > .full { grid-column: 1 / -1; }
+  .split > .right { grid-column: 2; }
+}
+.content { max-width: 40rem; }
+.content > :first-child { margin-top: 0; }
+
+.section { padding-block: var(--space) 0; }
+.section > .split {
+  /* Tunn linje ovanför varje sektion, lika bred som innehållet */
+  background: linear-gradient(var(--rule), var(--rule)) center top / calc(100% - 2 * var(--gutter)) 1px no-repeat;
+  padding-top: 2rem;
+}
+.section.last { padding-bottom: var(--space); }
+
+/* Inledning på startsidan */
+.hero { padding-block: clamp(2.5rem, 7vw, 6rem) 0; }
+.hero .lead { margin-top: 0.5rem; }
+
+/* Rad med projekt */
+.projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem 1.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.projects li { margin: 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
+.projects a { display: block; text-decoration: none; height: 100%; }
+.projects h3 { margin: 0 0 0.5rem; font-size: 1.125rem; letter-spacing: -0.01em; }
+.projects p { color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.75rem; }
+.projects .year { display: block; color: var(--accent); font-size: 0.875rem; font-weight: 600; margin-bottom: 0.25rem; font-variant-numeric: tabular-nums; }
+.projects .more { font-size: 0.9375rem; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.projects a:hover h3, .projects a:hover .more { color: var(--accent); }
+.projects .soon { color: var(--muted); font-size: 0.9375rem; }
+
+/* Projektsida */
+.case-head { padding-block: clamp(2rem, 5vw, 4rem) 0; }
+.case-head h1 { font-size: clamp(2.25rem, 1.3rem + 3.4vw, 4rem); max-width: 18ch; }
+.case-head .lead { max-width: 40rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 1.25rem 1.5rem; margin: 2.5rem 0 0; }
+.facts div { border-top: 1px solid var(--rule); padding-top: 0.75rem; }
+.facts dt { font-size: 0.875rem; color: var(--muted); }
+.facts dd { margin: 0.25rem 0 0; font-size: 0.9375rem; }
+
+.rejected { border-left: 2px solid var(--accent); padding: 0.125rem 0 0.125rem 1rem; margin: 1.5rem 0; }
+.rejected strong { display: block; font-size: 0.875rem; color: var(--accent); font-weight: 600; margin-bottom: 0.25rem; }
+
+table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
+th, td { text-align: left; vertical-align: top; padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1px solid var(--rule); }
+th { font-weight: 600; color: var(--muted); font-size: 0.875rem; }
+
+/* Bilder */
+figure { margin: 2.5rem 0; }
+figure img { border: 1px solid var(--rule); border-radius: 6px; background: #fff; }
+figcaption { margin-top: 0.75rem; font-size: 0.9375rem; color: var(--muted); max-width: 40rem; }
+.pair { display: grid; gap: 1rem; }
+@media (min-width: 40rem) {
+  .pair { grid-template-columns: 1fr 1fr; }
+  .pair.desktop-mobile { grid-template-columns: 3fr 1fr; align-items: start; }
+}
+.pair figure { margin: 0; }
+.pair-caption { display: block; font-size: 0.875rem; color: var(--muted); margin-bottom: 0.5rem; }
+
+@media (prefers-reduced-motion: no-preference) { a { transition: color 0.15s ease; } }
+
+/* Djupgrön sidfot och tonade bildramar */
+:root {
+  --mat: #EEF4F1;
+  --footer-bg: #16352B;
+  --footer-text: #EFEFEF;
+  --footer-muted: #B5C9C1;
+  --footer-rule: #2C4D42;
+  --footer-accent: #9EE0C6;
+}
+@media (prefers-color-scheme: dark) { :root { --mat: #17241F; --footer-bg: #16352B; --footer-rule: #2C4D42; } }
+
+/* Skärmbilderna ligger på en ram i ljus accentton */
+figure:not(.pair figure) { background: var(--mat); border-radius: 10px; padding: clamp(0.75rem, 2.5vw, 2rem); }
+figure:not(.pair figure) img { border: 0; border-radius: 4px; box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+figure:not(.pair figure) figcaption { margin-bottom: 0; }
+.pair { background: var(--mat); border-radius: 10px; padding: clamp(0.75rem, 2.5vw, 2rem); }
+.pair img { border: 0; border-radius: 4px; box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+
+/* Projektkort: tonad yta vid hovring, accentlinje på kort som är länkar */
+
+/* Navigering: markerat menyval, brödsmulor, länk till alla projekt */
+.site-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.35em; font-weight: 600; }
+.crumbs ol { list-style: none; margin: 0 0 1.5rem; padding: 0; display: flex; flex-wrap: wrap; font-size: 0.9375rem; }
+.crumbs li + li::before { content: "/"; color: var(--muted); margin-inline: 0.5rem; }
+.crumbs a[aria-current] { text-decoration: none; color: var(--muted); }
+.all-link { margin: 2rem 0 0; }
+.all-link a { display: inline-block; padding-block: 0.5rem; font-weight: 600; }
+.all-link a::after { content: " \2192"; }
+
+/* Kort för nästa projekt längst ner på en projektsida */
+.next-card { display: grid; gap: 0.25rem; padding: 1.5rem; border: 1px solid var(--rule); border-radius: 8px; text-decoration: none; max-width: 40rem; }
+.next-card:hover { border-color: var(--accent); background: var(--mat); }
+.next-card .title { font-family: var(--font-head); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.next-card .desc { color: var(--muted); font-size: 0.9375rem; }
+
+/* Översiktssidan för projekt */
+.page-head { padding-block: clamp(2rem, 5vw, 4rem) 0; }
+.page-head .lead { max-width: 40rem; }
+.project-list, .soon-list { list-style: none; margin: 0; padding: 0; }
+.project-list li, .soon-list li { border-top: 1px solid var(--rule); margin: 0; }
+.project-list a, .soon-list li { display: grid; gap: 0.25rem 2rem; padding-block: 1.25rem; text-decoration: none; }
+@media (min-width: 56rem) { .project-list a, .soon-list li { grid-template-columns: 8rem 1fr 9rem; align-items: baseline; } }
+.project-list .year { color: var(--accent); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.soon-list .year { color: var(--muted); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.project-list .title { font-family: var(--font-head); font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem); font-weight: 600; letter-spacing: -0.02em; display: block; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.project-list a:hover .title { color: var(--accent); }
+.soon-list .title { font-weight: 600; display: block; }
+.project-list .desc, .soon-list .desc { color: var(--muted); font-size: 0.9375rem; display: block; }
+.project-list .meta, .soon-list .meta { color: var(--muted); font-size: 0.875rem; }
+.soon-list + p, .list-gap { margin-top: var(--space); }
+
+/* Projektkort: rundade ytor redan i vila, tydligare vid hovring och fokus (hover-2) */
+:root { --card: #EEF4F1; --card-hover: #DFECE5; --card-radius: 14px; }
+@media (prefers-color-scheme: dark) { :root { --card: #17241F; --card-hover: #203229; } }
+.projects li { border: 1px solid var(--rule); border-radius: var(--card-radius); padding: 1.25rem; }
+.projects li:has(a) { border: 0; padding: 0; }
+.projects a { margin: 0; height: 100%; padding: 1.25rem; border: 1px solid transparent; border-radius: var(--card-radius); background: var(--card); }
+.projects a > :last-child, .projects li > :last-child { margin-bottom: 0; }
+.projects .more::after { content: " \2192"; }
+.project-list li { border-top: 0; }
+.project-list a { margin: 0; padding: 1.5rem; border-radius: var(--card-radius); background: var(--card); }
+.soon-list li { padding-inline: 1.5rem; }
+.projects a:hover, .projects a:focus-visible,
+.project-list a:hover, .project-list a:focus-visible { background: var(--card-hover); }
+.projects a:focus-visible, .project-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.projects a:focus-visible h3, .projects a:focus-visible .more, .project-list a:focus-visible .title { color: var(--accent); }
+@media (prefers-reduced-motion: no-preference) { .projects a, .project-list a { transition: background-color .15s ease; } }
+
+/* Sidfot: en rundad djupgrön yta inom innehållets bredd, med luft till kanterna i mobil */
+.site-footer { padding: 0 clamp(0.75rem, 3vw, var(--gutter)) clamp(0.75rem, 3vw, var(--gutter)); font-size: 0.9375rem; }
+.footer-box {
+  max-width: calc(var(--wrap) - 2 * var(--gutter));
+  margin-inline: auto;
+  background: var(--footer-bg);
+  color: var(--footer-text);
+  border-radius: clamp(16px, 1rem + 0.5vw, 24px);
+  padding: clamp(1.75rem, 4vw, 3rem);
+}
+.footer-grid { display: grid; gap: 2rem 1.5rem; grid-template-columns: 1fr 1fr; }
+.footer-id { grid-column: 1 / -1; }
+@media (min-width: 56rem) { .footer-id { grid-column: auto; } .footer-grid { column-gap: 3rem; } }
+@media (min-width: 56rem) { .footer-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 3.5fr) minmax(0, 3.5fr); } }
+.footer-id .name { font-family: var(--font-head); font-weight: 600; font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); letter-spacing: -0.02em; line-height: 1.2; margin: 0 0 0.25rem; }
+.footer-id .muted { color: var(--footer-muted); margin: 0; }
+.footer-label { font-family: var(--font-body); font-size: 0.875rem; font-weight: 600; letter-spacing: 0; color: var(--footer-accent); margin: 0 0 0.75rem; }
+.site-footer ul { list-style: none; padding: 0; margin: 0; }
+.site-footer li { margin: 0; }
+.site-footer li a { display: inline-block; padding-block: 0.25rem; color: var(--footer-text); text-decoration: none; }
+.site-footer li a:hover { color: var(--footer-accent); text-decoration: underline; text-decoration-color: var(--footer-accent); }
+.site-footer a.ext::after { content: " \2197"; content: " \2197" / ""; color: var(--footer-accent); }
+.site-footer :focus-visible { outline: 2px solid var(--footer-accent); outline-offset: 2px; }
+.footer-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 2rem; margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--footer-rule); color: var(--footer-muted); font-size: 0.875rem; }
+.footer-bottom p { margin: 0; }
+
+/* 404-sidan: länkarna står i en lista utan punkter */
+.notfound-links { list-style: none; padding: 0; margin: 1.5rem 0 0; display: flex; flex-wrap: wrap; gap: 0 2rem; }
+.notfound-links .all-link { margin: 0; }
+.notfound-links + * { margin-top: 0; }
