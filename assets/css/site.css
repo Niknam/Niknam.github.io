@@ -217,6 +217,10 @@ figure:not(.pair figure) figcaption { margin-bottom: 0; }
 .project-list a:hover .title { color: var(--accent); }
 .project-list .upcoming .title { font-family: var(--font-body); font-size: 1rem; letter-spacing: 0; text-decoration: none; }
 .project-list .desc { color: var(--muted); font-size: 0.9375rem; display: block; }
+.project-list a .desc { margin-top: 0.75rem; }
+.project-list .upcoming .desc { margin-top: 0.25rem; }
+/* Projekt utan tumnagel: texten tar även högerkolumnens plats */
+@media (min-width: 56rem) { .project-list a:not(:has(.thumb)) > :nth-child(2) { grid-column: 2 / -1; } }
 .project-list .meta { color: var(--muted); font-size: 0.875rem; }
 .project-list .status { color: var(--muted); font-size: 0.875rem; }
 @media (min-width: 56rem) { .project-list .status { padding-top: 0.3rem; } }
