@@ -143,12 +143,20 @@ h3 { font-size: clamp(1.1875rem, 1.1rem + 0.4vw, 1.375rem); margin-top: 2.5rem; 
 .facts dt { font-size: 0.875rem; color: var(--muted); }
 .facts dd { margin: 0.25rem 0 0; font-size: 0.9375rem; }
 
-.rejected { border-left: 2px solid var(--accent); padding: 0.125rem 0 0.125rem 1rem; margin: 1.5rem 0; }
-.rejected strong { display: block; font-size: 0.875rem; color: var(--accent); font-weight: 600; margin-bottom: 0.25rem; }
 
 table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1px solid var(--rule); }
 th { font-weight: 600; color: var(--muted); font-size: 0.875rem; }
+/* Beslutstabell: första kolumnen framhävs, raderna staplas i smal vy */
+.decisions td:first-child { font-weight: 600; width: 40%; }
+@media (max-width: 39.99rem) {
+  .decisions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .decisions tr, .decisions td { display: block; width: auto; }
+  .decisions tr { padding: 0.75rem 0; border-bottom: 1px solid var(--rule); }
+  .decisions td { border: 0; padding: 0; }
+  .decisions td:first-child { width: auto; margin-bottom: 0.25rem; }
+}
+
 
 /* Bilder */
 figure { margin: 2.5rem 0; }
