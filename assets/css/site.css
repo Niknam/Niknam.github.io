@@ -14,7 +14,6 @@
   --muted: #5A5A5A;
   --rule: #DCDCDC;
   --accent: #235A5C;          /* mörk variant av Pantone 14-4812 Aqua Splash */
-  --accent-soft: #E3F1F2;     /* ljus ton av accenten för markering */
   --footer-bg: #121212;
   --footer-text: #EFEFEF;
   --footer-muted: #A5A5A5;
@@ -32,7 +31,6 @@
     --muted: #A5A5A5;
     --rule: #323232;
     --accent: #85CED1;          /* Aqua Splash */
-    --accent-soft: #1C2B2B;
     --footer-bg: #0A0A0A;
   }
 }
@@ -49,7 +47,8 @@ body {
   font-stretch: 96%;
   line-height: 1.6;
 }
-::selection { background: var(--accent-soft); color: var(--text); }
+/* Markerad text: Aqua Splash med mörk text i båda lägena, så att markeringen syns tydligt mot alla bakgrunder */
+::selection { background: #85CED1; color: #121212; }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
 a:hover { color: var(--accent); text-decoration-thickness: 2px; }
