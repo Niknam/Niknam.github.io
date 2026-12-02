@@ -204,7 +204,12 @@ figure:not(.pair figure) figcaption { margin-bottom: 0; }
 .project-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
 .project-list li { margin: 0; }
 .project-list a, .project-list .upcoming { display: grid; gap: 0.25rem 2rem; padding: 1.5rem; border-radius: var(--card-radius); text-decoration: none; }
-@media (min-width: 56rem) { .project-list a, .project-list .upcoming { grid-template-columns: 8rem 1fr 9rem; align-items: baseline; } }
+@media (min-width: 56rem) { .project-list a, .project-list .upcoming { grid-template-columns: 8rem 1fr 15rem; align-items: start; } }
+.project-list .when { display: flex; flex-wrap: wrap; gap: 0 0.75rem; align-items: baseline; }
+@media (min-width: 56rem) { .project-list .when { flex-direction: column; padding-top: 0.3rem; } }
+.project-list .thumb { display: block; order: -1; margin-bottom: 0.75rem; }
+@media (min-width: 56rem) { .project-list .thumb { order: 0; margin: 0; } }
+.project-list .thumb img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 6px; box-shadow: 0 0 0 1px rgb(0 0 0 / .07); }
 .project-list .year { color: var(--accent); font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 .project-list .upcoming { border: 1px solid var(--rule); }
 .project-list .upcoming .year { color: var(--muted); font-weight: 400; }
@@ -213,7 +218,8 @@ figure:not(.pair figure) figcaption { margin-bottom: 0; }
 .project-list .upcoming .title { font-family: var(--font-body); font-size: 1rem; letter-spacing: 0; text-decoration: none; }
 .project-list .desc { color: var(--muted); font-size: 0.9375rem; display: block; }
 .project-list .meta { color: var(--muted); font-size: 0.875rem; }
-.project-list .status { display: block; }
+.project-list .status { color: var(--muted); font-size: 0.875rem; }
+@media (min-width: 56rem) { .project-list .status { padding-top: 0.3rem; } }
 .list-gap { margin-top: var(--space); }
 
 /* Projektkort: rundade ytor redan i vila, tydligare vid hovring och fokus (hover-2) */
@@ -253,7 +259,11 @@ figure:not(.pair figure) figcaption { margin-bottom: 0; }
 .site-footer li a { display: inline-block; padding-block: 0.25rem; color: var(--footer-text); text-decoration: none; }
 .site-footer li a:hover { color: var(--footer-accent); text-decoration: underline; text-decoration-color: var(--footer-accent); }
 .site-footer a.ext::after { content: " \2197"; content: " \2197" / ""; color: var(--footer-accent); }
-.footer-lang { margin: 1rem 0 0; }
+.footer-lang { margin: 0; grid-column: 1 / -1; }
+@media (min-width: 56rem) {
+  .footer-grid > div:not(.footer-id) { grid-row: 1 / span 2; }
+  .footer-lang { grid-column: 1; grid-row: 2; align-self: end; }
+}
 .site-footer .lang-switch { color: var(--footer-text); padding-block: 0.25rem; }
 .site-footer .lang-switch:hover { color: var(--footer-accent); }
 .site-footer :focus-visible { outline: 2px solid var(--footer-accent); outline-offset: 2px; }
