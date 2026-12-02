@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register of animal holdings, Swedish Board of Agriculture | Niknam Moslehi</title>
+<meta name="description" content="A new e-service for animal keepers and a new system for case officers in the Swedish Board of Agriculture’s register of animal holdings. The work focused on structure, flows and language within the agency’s design system.">
+<link rel="canonical" href="https://niknam.github.io/en/projects/anlaggningsregistret/">
+<link rel="alternate" hreflang="sv" href="https://niknam.github.io/projekt/anlaggningsregistret/">
+<link rel="alternate" hreflang="en" href="https://niknam.github.io/en/projects/anlaggningsregistret/">
+<link rel="alternate" hreflang="x-default" href="https://niknam.github.io/projekt/anlaggningsregistret/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Niknam Moslehi">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Register of animal holdings, Swedish Board of Agriculture | Niknam Moslehi">
+<meta property="og:description" content="A new e-service for animal keepers and a new system for case officers in the Swedish Board of Agriculture’s register of animal holdings. The work focused on structure, flows and language within the agency’s design system.">
+<meta property="og:url" content="https://niknam.github.io/en/projects/anlaggningsregistret/">
+<meta property="og:image" content="https://niknam.github.io/assets/img/delning/og-en.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Niknam Moslehi, senior UX and UI designer">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../assets/fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../../assets/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../../assets/css/site.css?v=14">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-name" href="../../index.html">Niknam Moslehi</a>
+    <nav class="site-nav" aria-label="Main menu">
+      <a href="../../index.html">Home</a>
+      <a href="../index.html" aria-current="true">Projects</a>
+      <a href="../../index.html#about">About</a>
+    </nav>
+    <a class="lang-switch" href="../../../projekt/anlaggningsregistret/index.html" lang="sv" hreflang="sv"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.75" ry="9"/><path d="M3 12h18"/></svg><span>Svenska</span></a>
+  </div>
+</header>
+
+<main id="content">
+  <article>
+    <header class="case-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="You are here">
+          <ol>
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../index.html">Projects</a></li>
+            <li><a href="index.html" aria-current="page">Register of animal holdings</a></li>
+          </ol>
+        </nav>
+        <p class="label">Swedish Board of Agriculture</p>
+        <h1>Register of animal holdings: <span class="nowrap">e-service</span> for animal keepers and system for case officers</h1>
+        <p class="lead">Anyone who keeps animals, such as farm animals, horses or hens, must register the place where the animals are kept with the Swedish Board of Agriculture. The place is called a holding, and the register is used to prevent and control contagious animal diseases. I was one of the designers behind a new <span class="nowrap">e-service</span> where animal keepers register their holdings and a new system where case officers check the registrations.</p>
+        <dl class="facts">
+          <div><dt>Client</dt><dd>Swedish Board of Agriculture, through Consid</dd></div>
+          <div><dt>Role</dt><dd>UX designer</dd></div>
+          <div><dt>Time</dt><dd>November 2024 to November 2025</dd></div>
+          <div><dt>Status</dt><dd>Launched</dd></div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="ramar">
+      <div class="wrap split">
+        <h2 id="ramar">The brief and the constraints</h2>
+        <div class="content">
+          <p>Animal keepers registered their holdings in an older <span class="nowrap">e-service</span>, and case officers checked the information in an older register system. Both were to be replaced by a new web application.</p>
+          <p>There were two UX designers on the project: one from the Swedish Board of Agriculture and me as a consultant from Consid. I worked mainly on UI design and usability testing.</p>
+          <p>All design had to be based on the agency’s design system and its component library. This left little room for visual freedom, so the work was mainly about structure, flows and language.</p>
+          <p>The case officers’ new system is an internal system that only the agency’s case officers can access, and it contains personal data. I therefore show it as simplified diagrams. I show the case officers’ old register system as a screenshot with the personal data masked.</p>
+        </div>
+        <figure class="full">
+          <img src="../../../assets/img/jordbruksverket/plats-oracle.webp" width="849" height="813" loading="lazy" alt="A window in the case officers’ old register system titled Hantera produktionsplats (Manage production site). The window is full of fields with abbreviated labels, tables and a row of nine buttons at the bottom. All information is masked.">
+          <figcaption>A holding in the case officers’ old register system. Personal data and numbers are masked.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="utredning">
+      <div class="wrap split">
+        <h2 id="utredning">Registrations that got stuck in investigation</h2>
+        <div class="content">
+          <p>One of the biggest problems with the old solution was that many registrations got stuck. They had to be investigated by a case officer before they could be approved. For animal keepers this meant waiting for an answer, and for case officers it meant a lot of manual work.</p>
+          <p>When an animal keeper submitted a registration, the information was checked against what was already in the register. If something did not match, for example if there was already a holding on the same property, the registration was sent to a case officer for investigation. In 2023 there were 5,239 such investigations.</p>
+          <p>Some investigations were justified. Others could have been avoided. The questions in the <span class="nowrap">e-service</span> were based on the agency’s terms and ways of working, and the instructions were long and technical. As a result, many animal keepers did not understand what was being asked and answered incorrectly.</p>
+          <p>The form also had a box where animal keepers could write a message to the agency. As soon as anything was written in it, the registration was sent for investigation, whatever it said. A case officer told us that it could say “Happy Easter!”.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="forstudie">
+      <div class="wrap split">
+        <h2 id="forstudie">What the pre-study showed</h2>
+        <div class="content">
+          <p>During the pre-study, the project team held workshops with staff at the agency who work with the register. The project team also went through the old <span class="nowrap">e-service</span> with customer service. These were the most important insights:</p>
+          <ul>
+            <li>Animal keepers did not always understand the agency’s terms. Many believed, for example, that the holding’s registration number, then called the SE number, belonged to the person rather than the place.</li>
+            <li>Animal keepers are very different. The same <span class="nowrap">e-service</span> has to work for someone with a few hens at home, for a riding school and for a large egg producer. At the same time, statistics from the register showed that most holdings have only one species.</li>
+            <li>Customer service received many questions about the map where animal keepers marked the place. The map was small, hard to zoom and did not always find the address.</li>
+            <li>Some registrations were never submitted. The step indicator showed “Step 4 of 4” before the review, so some animal keepers thought they were done.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="etjanst">
+      <div class="wrap split">
+        <h2 id="etjanst">Registration in the new <span class="nowrap">e-service</span></h2>
+        <div class="content">
+          <p>Based on the insights, we designed a new registration flow. These were the key decisions:</p>
+          <table class="decisions">
+            <thead><tr><th scope="col">Decision</th><th scope="col">Reason</th></tr></thead>
+            <tbody>
+              <tr><td>Words animal keepers recognise</td><td>The agency’s terms led to incorrect registrations. The SE number is now called the holding’s registration number. Holding types such as “Keeping of animals” became activities with everyday names, such as “Farm animals and horses” and “Pet shop”.</td></tr>
+              <tr><td>Address search in the map</td><td>Animal keepers search for an address or property designation and see the result on the map, instead of finding the place on a small map.</td></tr>
+              <tr><td>The activity determines which species are shown</td><td>Animal keepers first choose what is kept at the holding. Only the species that belong to that activity are then shown, which makes the list shorter for most.</td></tr>
+              <tr><td>New holdings and takeovers in separate flows</td><td>In the old <span class="nowrap">e-service</span> it was easy to take over someone else’s holding by mistake, which could affect farm subsidies, for example. Animal keepers now choose at the start whether it is a new holding or an existing one to be taken over. A case officer checks the information before the takeover takes effect.</td></tr>
+            </tbody>
+          </table>
+          <p>The new registration has more steps than the old one. Each step is about one thing, and the step indicator always shows how many steps are left. This made it clearer to animal keepers what to answer and easier to get it right.</p>
+        </div>
+
+        <figure class="full schema">
+          <div class="schema-pair">
+            <div class="schema-col">
+              <div class="swim-head"><p class="swim-title">Before</p></div>
+              <ol class="schema-steps">
+                <li>Place the holding on the map</li>
+                <li>Person responsible for the holding</li>
+                <li>Species</li>
+                <li>Holding type <span class="schema-note">The step indicator shows “Step 4 of 4”</span></li>
+                <li class="is-extra">Review and submit <span class="schema-note">Not counted as a step</span></li>
+              </ol>
+            </div>
+            <div class="schema-col">
+              <div class="swim-head"><p class="swim-title">Now</p></div>
+              <ol class="schema-steps">
+                <li>Information about what registration involves</li>
+                <li>New holding or take over an existing one</li>
+                <li>The place <span class="schema-note">Search for an address or property designation</span></li>
+                <li>Are the animals shown to the public?</li>
+                <li>Activity</li>
+                <li>Animals, one species at a time</li>
+                <li>Review and submit <span class="schema-note">Step 7 of 7</span></li>
+              </ol>
+            </div>
+          </div>
+          <figcaption>Previously, animal keepers chose the holding type after the species, and the review was not counted as a step. In the new flow, the activity comes before the species, and the review is the last step.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="utredningar">
+      <div class="wrap split">
+        <h2 id="utredningar">Investigations in the case officers’ new system</h2>
+        <div class="content">
+          <p>In the case officers’ new system, I was responsible for the part that handles investigations. To design it, I needed to understand how an investigation worked and which systems the case officers used. I therefore drew a flow diagram of an investigation, from the moment a registration got stuck to the decision.</p>
+          <p>The diagram showed that a single investigation required at least four different systems. The case officer found the case in an investigation system, checked the place in a map system and the holding in the old register system. Information about the animals was in an animal database. Sometimes the case officer also had to contact the animal keeper before a decision could be made. Because they had to switch between so many systems, case officers often worked with two screens, with the map on one and the register system on the other.</p>
+          <p>In the new system, I brought everything needed for an investigation together in one place. The case officer sees the reason for the investigation, the holdings concerned, the animals and the map on the same page, and makes the decision directly in the system.</p>
+        </div>
+        <figure class="full schema swim-figure">
+          <div class="swim" style="--lanes:5">
+            <div class="swim-head">
+              <p class="swim-title">Before</p>
+              <p class="swim-meta">Six steps in four systems</p>
+            </div>
+            <div class="swim-grid">
+              <div class="swim-lanes" aria-hidden="true">
+              <div class="swim-lane is-sys" style="--r:1"><span class="swim-lane-name">Investigation system</span></div>
+              <div class="swim-lane is-sys" style="--r:2"><span class="swim-lane-name">Map system</span><span class="swim-lane-note">Often on a separate screen</span></div>
+              <div class="swim-lane is-sys" style="--r:3"><span class="swim-lane-name">Old register system</span></div>
+              <div class="swim-lane is-sys" style="--r:4"><span class="swim-lane-name">Animal database</span></div>
+              <div class="swim-lane is-out" style="--r:5"><span class="swim-lane-name">Outside the systems</span><span class="swim-lane-note">Phone, email or letter</span></div>
+              </div>
+              <ol class="swim-steps">
+              <li class="swim-step is-sys" style="--r:1;--c:2"><span class="swim-sys">Investigation system</span>Find the case</li>
+              <li class="swim-step is-sys" style="--r:2;--c:3"><span class="swim-sys">Map system, often on a separate screen</span>Check the place</li>
+              <li class="swim-step is-sys" style="--r:3;--c:4"><span class="swim-sys">Old register system</span>Check the holding</li>
+              <li class="swim-step is-sys" style="--r:4;--c:5"><span class="swim-sys">Animal database</span>Check the animals</li>
+              <li class="swim-step is-out" style="--r:5;--c:6"><span class="swim-sys">Outside the systems: phone, email or letter</span>Contact the animal keeper</li>
+              <li class="swim-step is-sys" style="--r:3;--c:7"><span class="swim-sys">Old register system</span>Make the decision</li>
+              </ol>
+            </div>
+          </div>
+          <div class="swim is-single" style="--lanes:1">
+            <div class="swim-head">
+              <p class="swim-title">Now</p>
+              <p class="swim-meta">Five steps in one system</p>
+            </div>
+            <p class="swim-frame-label" aria-hidden="true">The new system</p>
+            <div class="swim-grid">
+              <div class="swim-lanes" aria-hidden="true">
+              <div class="swim-lane is-new" style="--r:1"><span class="swim-lane-name">The new system</span></div>
+              </div>
+              <ol class="swim-steps">
+              <li class="swim-step is-new" style="--r:1;--c:2"><span class="swim-sys">The new system</span>Choose a case</li>
+              <li class="swim-step is-new" style="--r:1;--c:3"><span class="swim-sys">The new system</span>See the reason</li>
+              <li class="swim-step is-new" style="--r:1;--c:4"><span class="swim-sys">The new system</span>See holding, animals and map</li>
+              <li class="swim-step is-new" style="--r:1;--c:5"><span class="swim-sys">The new system</span>Contact the keeper and take notes</li>
+              <li class="swim-step is-new" style="--r:1;--c:6"><span class="swim-sys">The new system</span>Make the decision</li>
+              </ol>
+            </div>
+          </div>
+          <figcaption>Simplified diagram. Previously, the case officer moved between at least four systems during an investigation, and contact with the animal keeper took place outside the systems. In the new system, every step takes place in one place.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="tester">
+      <div class="wrap split">
+        <h2 id="tester">The usability tests</h2>
+        <div class="content">
+          <p>We tested the <span class="nowrap">e-service</span> with animal keepers in several test rounds during 2025. A test round was a period of tests of a particular kind, for example registering poultry holdings or testing on mobile, with several participants. The participants ranged from people keeping hens as a hobby to large egg producers and farmers with cattle, sheep and horses. We took turns moderating the tests and taking notes.</p>
+          <p>We tested the case officers’ system with five case officers at the agency. They carried out investigations in a clickable prototype of the new system.</p>
+          <p>After each test round, we went through the results and changed the texts, questions and steps that several participants had found difficult. Most animal keepers found the new <span class="nowrap">e-service</span> easier than the old one. Some of their comments:</p>
+          <ul>
+            <li>“Much better than before!”</li>
+            <li>“It felt easy, there were fewer steps.”</li>
+            <li>“I have to say it was more logical than the last time I registered.”</li>
+            <li>“The map was much better!”</li>
+            <li>“I like that I don’t have to enter each species separately.”</li>
+            <li>“Really nice that you can use it on your phone.”</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="laget">
+      <div class="wrap split">
+        <h2 id="laget">Where it stands</h2>
+        <div class="content">
+          <p>The <span class="nowrap">e-service</span> and the case officers’ system have launched. Feedback after the launch shows that the <span class="nowrap">e-service</span> is easier to use and that the need for support has decreased.</p>
+          <p>Some terms and questions are still difficult. A participant who keeps hens wondered, for example, whether the term breeding material applied to the hens, since they lay eggs. The question of how many animals the holding has room for is also hard to answer. The register’s regulations require the information, so the question cannot be removed, but it can be explained better.</p>
+          <p>When someone takes over a holding, a case officer still checks the information. In a workshop, the project team developed a concept where the previous person responsible approved the change with BankID instead. The concept was not built in the first version, but in one of the tests a participant suggested something similar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="lardom">
+      <div class="wrap split">
+        <h2 id="lardom">What I take with me</h2>
+        <div class="content">
+          <p>The project showed how much language matters in a government <span class="nowrap">e-service</span>. Many of the problems came from terms that were obvious within the agency but unfamiliar to animal keepers. I take with me the habit of starting from how users themselves describe what they do, and of testing the texts as carefully as the interface.</p>
+          <p>I also take with me the value of seeing the <span class="nowrap">e-service</span> and the case officers’ system as a whole. A question that an animal keeper misunderstands can become a case for a case officer. A clearer <span class="nowrap">e-service</span> therefore also reduces the case officers’ workload.</p>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <section class="section last" aria-labelledby="fler">
+    <div class="wrap split">
+      <h2 id="fler">More projects</h2>
+      <div class="content">
+        <a class="next-card" href="../simlyftet/index.html">
+          <span class="title">Swedish Life Saving Society</span>
+          <span class="desc">Campaign page for recruiting swimming teachers.</span>
+        </a>
+        <p class="all-link"><a href="../index.html">All projects</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="contact">
+  <div class="footer-box">
+    <div class="footer-grid">
+      <div class="footer-id">
+        <p class="name">Niknam Moslehi</p>
+        <p class="muted">Senior UX and UI designer at Consid</p>
+      </div>
+      <div>
+        <h2 class="footer-label">Contact</h2>
+        <ul>
+          <li><a href="mailto:niknam@duck.com">niknam@duck.com</a></li>
+          <li><a class="ext" href="https://www.linkedin.com/in/niknamm">LinkedIn</a></li>
+          <li><a class="ext" href="https://github.com/Niknam">GitHub</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="footer-label">Pages</h2>
+        <ul>
+          <li><a href="../../projects/index.html">Projects</a></li>
+          <li><a href="../../index.html#about">About</a></li>
+        </ul>
+      </div>
+      <p class="footer-lang"><a class="lang-switch" href="../../../projekt/anlaggningsregistret/index.html" lang="sv" hreflang="sv"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.75" ry="9"/><path d="M3 12h18"/></svg><span>Svenska</span></a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
