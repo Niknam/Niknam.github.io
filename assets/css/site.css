@@ -327,6 +327,7 @@ figure:not(.pair figure) figcaption { margin-bottom: 0; }
   .swim.is-single .swim-grid { --cols: 5; }
   .swim-lanes, .swim-steps, .swim.is-single .swim-steps { display: grid; grid-template-columns: var(--label) repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--lanes), var(--row)); gap: var(--gap); }
   .swim-steps, .swim.is-single .swim-steps { position: absolute; inset: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+  .swim-steps, .swim.is-single .swim-steps { padding-right: 0.1875rem; } /* sista kortet får samma luft till höger som upptill och nertill */
   .swim-lane { grid-row: var(--r); grid-column: 1 / -1; display: flex; flex-direction: column; justify-content: center; padding: 0 0.875rem; border-radius: 6px; background: var(--mat); }
   .swim-lane-name { font-size: 0.8125rem; font-weight: 600; line-height: 1.3; max-width: calc(var(--label) - 1.5rem); }
   .swim-lane-note { font-size: 0.75rem; color: var(--muted); line-height: 1.3; max-width: calc(var(--label) - 1.5rem); }
