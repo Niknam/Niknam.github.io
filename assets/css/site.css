@@ -148,7 +148,9 @@ table { border-collapse: collapse; width: 100%; font-size: 0.9375rem; }
 th, td { text-align: left; vertical-align: top; padding: 0.625rem 1rem 0.625rem 0; border-bottom: 1px solid var(--rule); }
 th { font-weight: 600; color: var(--muted); font-size: 0.875rem; }
 /* Beslutstabell: första kolumnen framhävs, raderna staplas i smal vy */
-.decisions td:first-child { font-weight: 600; width: 40%; }
+/* Samma bredd på första kolumnen i alla tabeller, så att tabeller nära varandra linjerar */
+th:first-child, td:first-child { width: 40%; }
+.decisions td:first-child { font-weight: 600; }
 @media (max-width: 39.99rem) {
   .decisions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .decisions tr, .decisions td { display: block; width: auto; }
